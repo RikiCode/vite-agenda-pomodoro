@@ -14,3 +14,12 @@ npm run dev
 
 ## O que acontece se a função de limpeza (`clearInterval`) for removida do cronômetro?
 Se a função de limpeza (`clearInterval`) for removida do `useEffect`, cada vez que o usuário pausar e retomar o timer ou sair e voltar da tela de detalhes, um novo `setInterval` será criado sem encerrar o anterior. Com isso, múltiplos intervalos ficam ativos ao mesmo tempo (intervalos órfãos), fazendo o cronômetro descontar vários segundos a cada segundo real e gerando vazamento de memória na aplicação.
+
+## Estrutura do Projeto
+```text
+src/
+├── components/   # AddSession, Button, Input, Sessions, Title
+├── pages/        # SessionPage (detalhes da sessão e cronômetro Pomodoro)
+├── types/        # StudySession (tipagem TypeScript)
+├── App.tsx       # Estado principal e persistência em localStorage
+└── main.tsx      # Configuração das rotas (React Router)
