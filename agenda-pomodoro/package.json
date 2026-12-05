@@ -6,27 +6,27 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint src",
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "lucide-react": "0.435.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "6.26.1",
+    "uuid": "10.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
-    "@rolldown/plugin-babel": "^0.3.1",
-    "@types/babel__core": "^7.20.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/devtools": "^0.8.3",
-    "@vitejs/devtools-rolldown": "^0.8.3",
-    "@vitejs/devtools-vite": "^0.8.3",
-    "@vitejs/plugin-react": "^6.3.0",
-    "babel-plugin-react-compiler": "^1.0.0",
-    "oxlint": "^1.94.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "10.4.20",
+    "oxlint": "^0.16.0",
+    "postcss": "8.4.41",
+    "tailwindcss": "3.4.10",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0"
   }
 }

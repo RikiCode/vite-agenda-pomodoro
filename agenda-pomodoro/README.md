@@ -1,35 +1,16 @@
-# React + TypeScript + Vite
+# Agenda de Estudos com Pomodoro (Tema 8)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicação web desenvolvida em React e TypeScript para gerenciamento de sessões de estudo (matéria, assunto, duração prevista e prioridade) com persistência em `localStorage` e cronômetro Pomodoro integrado (25 minutos de foco e 5 minutos de pausa) na tela de detalhes.
 
-Currently, two official plugins are available:
+## Integrantes da Dupla
+- **José Micael Mota Chagas** — Interface, componentes reutilizáveis (`Title`, `Input`, `Button`, `AddSession`, `Sessions`), estilização com Tailwind CSS, rotas e layout da tela de detalhes.
+- **Paulo Vitor de Souza Dias** — Configuração inicial do projeto (Vite + TypeScript + React Compiler), gerenciamento de estado, persistência em `localStorage` e lógica do cronômetro Pomodoro.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Como Executar o Projeto
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## O que acontece se a função de limpeza (`clearInterval`) for removida do cronômetro?
+Se a função de limpeza (`clearInterval`) for removida do `useEffect`, cada vez que o usuário pausar e retomar o timer ou sair e voltar da tela de detalhes, um novo `setInterval` será criado sem encerrar o anterior. Com isso, múltiplos intervalos ficam ativos ao mesmo tempo (intervalos órfãos), fazendo o cronômetro descontar vários segundos a cada segundo real e gerando vazamento de memória na aplicação.
